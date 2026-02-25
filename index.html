@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="A beautifully designed Tic Tac Toe game with neon aesthetics and smooth animations."
+    />
+    <title>CalculaThor — Tic Tac Toe</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;500;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="index.css" />
+  </head>
+  <body>
+    <div class="container">
+      <!-- Header -->
+      <div class="header">
+        <h1 class="title">Tic Tac Toe</h1>
+        <button id="btn-settings" class="btn-icon" aria-label="Settings">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="3"/>
+            <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/>
+          </svg>
+        </button>
+      </div>
+
+      <!-- Status Bar -->
+      <p id="status" class="status">
+        Player <span class="x-color">X</span>'s turn
+      </p>
+
+      <!-- Scoreboard -->
+      <div class="scoreboard">
+        <div class="score-card x-card">
+          <span class="score-label">X</span>
+          <span id="score-x" class="score-value">0</span>
+        </div>
+        <div class="score-card draw-card">
+          <span class="score-label">Draw</span>
+          <span id="score-draw" class="score-value">0</span>
+        </div>
+        <div class="score-card o-card">
+          <span class="score-label">O</span>
+          <span id="score-o" class="score-value">0</span>
+        </div>
+      </div>
+
+      <!-- Game Board -->
+      <div class="board" id="board">
+        <div class="cell" id="cell-0" data-index="0"></div>
+        <div class="cell" id="cell-1" data-index="1"></div>
+        <div class="cell" id="cell-2" data-index="2"></div>
+        <div class="cell" id="cell-3" data-index="3"></div>
+        <div class="cell" id="cell-4" data-index="4"></div>
+        <div class="cell" id="cell-5" data-index="5"></div>
+        <div class="cell" id="cell-6" data-index="6"></div>
+        <div class="cell" id="cell-7" data-index="7"></div>
+        <div class="cell" id="cell-8" data-index="8"></div>
+      </div>
+
+      <!-- Buttons -->
+      <div class="btn-group">
+        <button id="btn-restart" class="btn btn-restart">Restart</button>
+        <button id="btn-reset" class="btn btn-reset">Reset Scores</button>
+      </div>
+    </div>
+
+    <!-- Settings Modal -->
+    <div id="settings-overlay" class="modal-overlay hidden">
+      <div class="modal">
+        <h2 class="modal-title">Settings</h2>
+
+        <!-- Game Mode -->
+        <div class="setting-group">
+          <label class="setting-label">Game Mode</label>
+          <div class="toggle-group" id="mode-toggle">
+            <button class="toggle-btn active" data-mode="pvp">👥 Two Player</button>
+            <button class="toggle-btn" data-mode="pvc">🤖 vs Computer</button>
+          </div>
+        </div>
+
+        <!-- Difficulty (visible only in pvc) -->
+        <div class="setting-group" id="difficulty-group" style="display:none;">
+          <label class="setting-label">Difficulty: <span id="diff-value">3</span></label>
+          <input type="range" id="difficulty-slider" class="slider" min="1" max="5" value="3" />
+          <div class="slider-labels">
+            <span>Easy</span><span>Medium</span><span>Hard</span>
+          </div>
+        </div>
+
+        <button id="btn-save-settings" class="btn btn-restart">Save & Restart</button>
+      </div>
+    </div>
+
+    <script src="script.js"></script>
+  </body>
+</html>
